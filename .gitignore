@@ -1,0 +1,8 @@
+# nie commituj raportów z danymi klienta
+raport/
+*.json
+*.html
+*.csv
+!tests/**
+__pycache__/
+*.pyc

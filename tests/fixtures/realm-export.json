@@ -1,0 +1,44 @@
+{
+  "realm": "customers",
+  "enabled": true,
+  "sslRequired": "external",
+  "bruteForceProtected": false,
+  "registrationAllowed": true,
+  "verifyEmail": false,
+  "editUsernameAllowed": true,
+  "eventsEnabled": false,
+  "adminEventsEnabled": false,
+  "passwordPolicy": "length(6)",
+  "accessTokenLifespan": 1800,
+  "browserSecurityHeaders": {
+    "xFrameOptions": "ALLOWALL",
+    "contentSecurityPolicy": "",
+    "strictTransportSecurity": ""
+  },
+  "clients": [
+    {
+      "clientId": "web-public",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["*"],
+      "webOrigins": ["*"],
+      "attributes": {}
+    },
+    {
+      "clientId": "legacy",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "redirectUris": ["http://app.example/cb"],
+      "attributes": {"pkce.code.challenge.method": ""}
+    },
+    {
+      "clientId": "svc",
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": true,
+      "secret": "SHOULD-NOT-BE-HERE",
+      "redirectUris": ["https://ok.example/cb"]
+    }
+  ]
+}
